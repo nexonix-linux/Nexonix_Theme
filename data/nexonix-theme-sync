@@ -2,6 +2,11 @@
 # Points the GTK colour files of the user at the variant that matches the colour scheme.
 apply() {
 	if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" = "'prefer-dark'" ]; then v=dark; else v=light; fi
+	if [ "$v" = dark ]; then
+		gsettings reset org.gnome.shell.extensions.user-theme name
+	else
+		gsettings set org.gnome.shell.extensions.user-theme name Nexonix-Light
+	fi
 	for n in 3.0 4.0; do
 		f=$HOME/.config/gtk-$n/gtk.css
 		if [ -e "$f" ] && [ ! -L "$f" ]; then continue; fi

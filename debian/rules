@@ -5,7 +5,8 @@
 override_dh_auto_build:
 	mkdir -p build
 	gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-dark.css > build/stock-shell.css
-	python3 build.py build/out build/stock-shell.css
+	gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-light.css > build/stock-shell-light.css
+	python3 build.py build/out build/stock-shell.css build/stock-shell-light.css
 
 override_dh_auto_clean:
 	rm -rf build

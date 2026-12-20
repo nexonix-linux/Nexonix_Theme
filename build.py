@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the GTK, GNOME Shell and Terminal theme files from tokens.json.
 
-usage: build.py OUT_DIR STOCK_SHELL_DARK_CSS
+usage: build.py OUT_DIR STOCK_SHELL_DARK_CSS STOCK_SHELL_LIGHT_CSS
 """
 import json
 import re
@@ -11,7 +11,8 @@ from pathlib import Path
 here = Path(__file__).parent
 tokens = json.loads((here / "tokens.json").read_text())
 out = Path(sys.argv[1])
-stock_shell = Path(sys.argv[2]).read_text()
+stock_dark = Path(sys.argv[2]).read_text()
+stock_light = Path(sys.argv[3]).read_text()
 
 
 def rgb(h):
@@ -119,23 +120,28 @@ def gtk3(t):
     return "".join(f"@define-color {k} {v};\n" for k, v in colors.items())
 
 
-def shell(t):
-    css = stock_shell
-    lo, hi = rgb(t["bg"]), rgb(t["border"])
-
+def shell(stock, bands, exact, text=None):
     def gray(m):
         h = m.group(0)
+        if h in exact:
+            return exact[h]
         r, g, b = rgb(h)
-        if max(r, g, b) - min(r, g, b) > 12 or not 0x20 <= g <= 0x60:
+        if max(r, g, b) - min(r, g, b) > 12:
             return h
-        k = (g - 0x22) / (0x4f - 0x22)
-        return hexc([x + (y - x) * max(0, min(1, k)) for x, y in zip(lo, hi)])
+        for lo, hi, c0, c1, g0, g1 in bands:
+            if lo <= g <= hi:
+                k = max(0, min(1, (g - g0) / (g1 - g0)))
+                return hexc([x + (y - x) * k for x, y in zip(rgb(c0), rgb(c1))])
+        return h
 
-    css = re.sub(r"#[0-9a-fA-F]{6}\b", gray, css)
-    css = re.sub(r"(?<![-\w])color: (#ffffff|#fafafb)\b", f"color: {t['text']}", css)
-    css = css.replace("-st-accent-fg-color", t["on-accent"])
-    css = css.replace("-st-accent-color", t["accent-bg"])
+    css = re.sub(r"#[0-9a-fA-F]{6}\b", gray, stock)
+    if text:
+        css = re.sub(r"(?<![-\w])color: (#ffffff|#fafafb)\b", f"color: {text}", css)
     return css
+
+
+def accent(css, t):
+    return css.replace("-st-accent-fg-color", t["on-accent"]).replace("-st-accent-color", t["accent-bg"])
 
 
 def overrides(t):
@@ -164,5 +170,9 @@ dark, light = tokens["dark"], tokens["light"]
 for name, t in (("dark", dark), ("light", light)):
     write(f"gtk-4.0/gtk-{name}.css", adwaita(t, name == "dark"))
     write(f"gtk-3.0/gtk-{name}.css", gtk3(t))
-write("gnome-shell/gnome-shell.css", shell(dark))
+dark_band = (0x20, 0x60, dark["bg"], dark["border"], 0x22, 0x4f)
+write("themes/Nexonix/gnome-shell/gnome-shell.css", accent(shell(stock_dark, [dark_band], {}, dark["text"]), dark))
+light_bands = [dark_band, (0xc0, 0xf0, light["border"], light["hover"], 0xca, 0xec)]
+light_exact = {"#fafafb": light["bg"], "#78787b": light["muted"]}
+write("themes/Nexonix-Light/gnome-shell/gnome-shell.css", accent(shell(stock_light, light_bands, light_exact), light))
 write("91_nexonix-theme.gschema.override", overrides(dark))

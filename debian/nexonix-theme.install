@@ -2,5 +2,5 @@ build/out/gtk-4.0 usr/share/nexonix-theme/
 build/out/gtk-3.0 usr/share/nexonix-theme/
 data/nexonix-theme-sync usr/bin/
 data/nexonix-theme-sync.desktop etc/xdg/autostart/
-build/out/gnome-shell usr/share/themes/Nexonix/
+build/out/themes usr/share/
 build/out/91_nexonix-theme.gschema.override usr/share/glib-2.0/schemas/

@@ -12,13 +12,13 @@ Dark graphite is the default: near-black neutrals with no green tint and one gre
 - Light variant: text 17:1, muted 5.5:1, accent 6.3:1. Light neutrals are first guesses.
 - Dark values come from Nexonix Clipboard (`src/styles.css`).
 
-The method is accepted but not yet checked in a VM. App CSS and icons are meant to use the same tokens but are not generated yet.
+Checked in a VM: libadwaita apps, Shell, Terminal and the dark/light switch. App CSS and icons are meant to use the same tokens but are not generated yet.
 
 ## Features
 
 - `gtk-4.0/gtk-{dark,light}.css`: libadwaita named-colour overrides; `data/nexonix-theme-sync` links the one that matches the colour scheme
 - `gtk-3.0/gtk-{dark,light}.css`: the same for GTK3.
-- `gnome-shell/gnome-shell.css`: the stock Shell stylesheet with remapped colours.
+- `themes/Nexonix` and `themes/Nexonix-Light`: the stock dark and light Shell stylesheets with remapped colours; `nexonix-theme-sync` picks one through the User Themes `name` key.
 - `91_nexonix-theme.gschema.override`: Shell theme switch, GNOME Terminal size and colours.
 - How each file reaches the apps: [docs/adr/0001-recolouring-method.md](docs/adr/0001-recolouring-method.md).
 - Not touched: the GDM login screen.
@@ -49,13 +49,13 @@ To get started with Nexonix Theme, follow these steps:
 Without a package, run the generator directly:
 
 ```sh
-python3 build.py OUT STOCK.css
+python3 build.py OUT DARK.css LIGHT.css
 ```
 
-`STOCK.css` is the stock Shell stylesheet:
+`DARK.css` and `LIGHT.css` are the stock Shell stylesheets:
 
 ```sh
-gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-dark.css > STOCK.css
+for v in dark light; do gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-$v.css > $v.css; done
 ```
 
 ## Usage
@@ -63,7 +63,7 @@ gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/
 Once the package is built, you can:
 
 1. Install the `.deb`. It depends on `gnome-shell-extensions`, whose User Themes extension loads the Shell theme.
-2. Get the GTK overrides automatically for users created after the install (links in `/etc/skel/.config/`). Existing users need the same links made by hand or by Nexonix Welcome.
+2. Get the GTK overrides automatically for users created after the install (links in `/etc/skel/.config/`). `nexonix-theme-sync` starts at login and keeps the links and the Shell theme in step with the colour scheme, so existing users get the theme at their next login.
 3. Change a colour in `tokens.json` and rebuild. Rebuild after each GNOME Shell update too, because the stock stylesheet may gain rules the old copy does not know about.
 
 ## License & Community Guidelines
