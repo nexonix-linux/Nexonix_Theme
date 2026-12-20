@@ -37,8 +37,8 @@ def write(path, text):
     path.write_text(text)
 
 
-def adwaita(t, dark):
-    shade = "rgba(0,0,0,0.36)" if dark else "rgba(0,0,0,0.07)"
+def adwaita(t):
+    shade = "rgba(0,0,0,0.36)"
     colors = {
         "accent_bg_color": t["accent-bg"],
         "accent_fg_color": t["on-accent"],
@@ -140,7 +140,10 @@ def shell(t):
 
 def overrides(t):
     ansi = ", ".join(f"'{c}'" for c in tokens["ansi"])
-    return f"""[org.gnome.shell]
+    return f"""[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+
+[org.gnome.shell]
 enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com']
 
 [org.gnome.shell.extensions.user-theme]
@@ -157,9 +160,8 @@ palette=[{ansi}]
 """
 
 
-dark, light = tokens["dark"], tokens["light"]
-write("gtk-4.0/gtk.css", adwaita(light, False))
-write("gtk-4.0/gtk-dark.css", adwaita(dark, True))
+dark = tokens["dark"]
+write("gtk-4.0/gtk.css", adwaita(dark))
 write("gtk-3.0/gtk.css", gtk3(dark))
 write("gnome-shell/gnome-shell.css", shell(dark))
 write("91_nexonix-theme.gschema.override", overrides(dark))
