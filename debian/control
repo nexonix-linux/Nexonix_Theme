@@ -1,0 +1,14 @@
+Source: nexonix-theme
+Section: gnome
+Priority: optional
+Maintainer: Nexonix Linux <packages@nexonix.invalid>
+Build-Depends: debhelper-compat (= 13), python3, libglib2.0-bin, gnome-shell-common
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nexonix-theme
+Architecture: all
+Depends: ${misc:Depends}, gnome-shell-extensions
+Description: Nexonix Linux theme
+ Graphite and green colours for libadwaita and GTK applications, the GNOME
+ Shell and GNOME Terminal, generated from one token file.

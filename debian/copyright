@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: nexonix-theme
+
+Files: *
+Copyright: 2026 Nexonix Linux
+License: LGPL-2.1+
+ The GNOME Shell stylesheet is the stock one of the installed GNOME Shell with
+ its colours replaced at build time. See /usr/share/common-licenses/LGPL-2.1.

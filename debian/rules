@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-dark.css > build/stock-shell.css
+	python3 build.py build/out build/stock-shell.css
+
+override_dh_auto_clean:
+	rm -rf build
