@@ -1,21 +1,74 @@
 # Nexonix Theme
 
-`tokens.json` is the single source of colours. `build.py` turns it into:
+A dark-first GNOME theme for Debian, generated from a single set of colour tokens.
 
-- `gtk-4.0/gtk.css` and `gtk-dark.css`: libadwaita named-colour overrides
-- `gtk-3.0/gtk.css`: the same for GTK3 (dark only)
-- `gnome-shell/gnome-shell.css`: the stock Shell stylesheet with remapped colours
-- `91_nexonix-theme.gschema.override`: Shell theme switch, GNOME Terminal size and colours
+## Overview
 
-How each file reaches the apps: [docs/adr/0001-recolouring-method.md](docs/adr/0001-recolouring-method.md).
+`tokens.json` is the single source of colours. `build.py` turns it into the theme files, so a colour is changed in one place. The Debian package in `debian/` builds and installs them.
 
-Dark graphite is the default: near-black neutrals with no green tint, one green accent. `accent` is for text, focus and selection, `accent-bg` is the quieter fill for buttons. Contrast on `bg`: text 16:1, muted 6.2:1, accent 10.9:1; light variant: text 17:1, muted 5.5:1, accent 6.3:1. Light neutrals are first guesses.
+Dark graphite is the default: near-black neutrals with no green tint and one green accent. `accent` is for text, focus and selection; `accent-bg` is the quieter fill for buttons.
 
-## Build
+- Contrast on `bg`: text 16:1, muted 6.2:1, accent 10.9:1.
+- Light variant: text 17:1, muted 5.5:1, accent 6.3:1. Light neutrals are first guesses.
+- Dark values come from Nexonix Clipboard (`src/styles.css`).
 
-On Debian 13 (WSL2 works):
+The method is accepted but not yet checked in a VM. App CSS and icons are meant to use the same tokens but are not generated yet.
 
-    sudo apt install debhelper python3 libglib2.0-bin gnome-shell-common
-    dpkg-buildpackage -b -us -uc
+## Features
 
-Without a package: `python3 build.py OUT STOCK.css`, where `STOCK.css` comes from `gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-dark.css`.
+- `gtk-4.0/gtk.css` and `gtk-dark.css`: libadwaita named-colour overrides, light and dark.
+- `gtk-3.0/gtk.css`: the same for GTK3 (dark only).
+- `gnome-shell/gnome-shell.css`: the stock Shell stylesheet with remapped colours.
+- `91_nexonix-theme.gschema.override`: Shell theme switch, GNOME Terminal size and colours.
+- How each file reaches the apps: [docs/adr/0001-recolouring-method.md](docs/adr/0001-recolouring-method.md).
+- Not touched: the GDM login screen.
+
+## Technologies Used
+
+- Python 3 (standard library only) for the generator.
+- JSON for the tokens.
+- GTK CSS, GNOME Shell CSS and GSettings overrides as output.
+- Debian packaging (`debhelper`), targeting GNOME Shell 48.
+
+## Getting Started
+
+To get started with Nexonix Theme, follow these steps:
+
+1. On Debian 13 (WSL2 works), install the build dependencies:
+
+   ```sh
+   sudo apt install debhelper python3 libglib2.0-bin gnome-shell-common
+   ```
+
+2. Build the package:
+
+   ```sh
+   dpkg-buildpackage -b -us -uc
+   ```
+
+Without a package, run the generator directly:
+
+```sh
+python3 build.py OUT STOCK.css
+```
+
+`STOCK.css` is the stock Shell stylesheet:
+
+```sh
+gresource extract /usr/share/gnome-shell/gnome-shell-theme.gresource /org/gnome/shell/theme/gnome-shell-dark.css > STOCK.css
+```
+
+## Usage
+
+Once the package is built, you can:
+
+1. Install the `.deb`. It depends on `gnome-shell-extensions`, whose User Themes extension loads the Shell theme.
+2. Get the GTK overrides automatically for users created after the install (links in `/etc/skel/.config/`). Existing users need the same links made by hand or by Nexonix Welcome.
+3. Change a colour in `tokens.json` and rebuild. Rebuild after each GNOME Shell update too, because the stock stylesheet may gain rules the old copy does not know about.
+
+## License & Community Guidelines
+
+- [License](LICENSE) — project license.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — expected behavior for contributors.
+- [Contributing Guide](CONTRIBUTING.md) — how to help the project.
+- [Security Policy](SECURITY.md) — reporting security issues.
