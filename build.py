@@ -37,8 +37,8 @@ def write(path, text):
     path.write_text(text)
 
 
-def adwaita(t):
-    shade = "rgba(0,0,0,0.36)"
+def adwaita(t, dark):
+    shade = "rgba(0,0,0,0.36)" if dark else "rgba(0,0,0,0.07)"
     colors = {
         "accent_bg_color": t["accent-bg"],
         "accent_fg_color": t["on-accent"],
@@ -160,8 +160,9 @@ palette=[{ansi}]
 """
 
 
-dark = tokens["dark"]
-write("gtk-4.0/gtk.css", adwaita(dark))
-write("gtk-3.0/gtk.css", gtk3(dark))
+dark, light = tokens["dark"], tokens["light"]
+for name, t in (("dark", dark), ("light", light)):
+    write(f"gtk-4.0/gtk-{name}.css", adwaita(t, name == "dark"))
+    write(f"gtk-3.0/gtk-{name}.css", gtk3(t))
 write("gnome-shell/gnome-shell.css", shell(dark))
 write("91_nexonix-theme.gschema.override", overrides(dark))

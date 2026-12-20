@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nexonix Theme Sync
+Exec=nexonix-theme-sync
+NoDisplay=true
+OnlyShowIn=GNOME;

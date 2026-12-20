@@ -8,7 +8,7 @@ Rules-Requires-Root: no
 
 Package: nexonix-theme
 Architecture: all
-Depends: ${misc:Depends}, gnome-shell-extensions
+Depends: ${misc:Depends}, gnome-shell-extensions, libglib2.0-bin
 Description: Nexonix Linux theme
  Graphite and green colours for libadwaita and GTK applications, the GNOME
  Shell and GNOME Terminal, generated from one token file.

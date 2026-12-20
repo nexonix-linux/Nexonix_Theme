@@ -1,3 +1,10 @@
+nexonix-theme (0.2.0) trixie; urgency=medium
+
+  * Add the light variant and nexonix-theme-sync, which relinks the user's GTK
+    colour files when the colour scheme changes.
+
+ -- Nexonix Linux <packages@nexonix.invalid>  Sun, 20 Dec 2026 15:00:00 +0000
+
 nexonix-theme (0.1.1) trixie; urgency=medium
 
   * Ship the dark libadwaita colours as gtk.css (GTK 4.18 reads no gtk-dark.css)

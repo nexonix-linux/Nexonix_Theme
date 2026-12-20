@@ -9,15 +9,15 @@ A dark-first GNOME theme for Debian, generated from a single set of colour token
 Dark graphite is the default: near-black neutrals with no green tint and one green accent. `accent` is for text, focus and selection; `accent-bg` is the quieter fill for buttons.
 
 - Contrast on `bg`: text 16:1, muted 6.2:1, accent 10.9:1.
-- Light variant: text 17:1, muted 5.5:1, accent 6.3:1. The light tokens are not used by anything yet (see the ADR).
+- Light variant: text 17:1, muted 5.5:1, accent 6.3:1. Light neutrals are first guesses.
 - Dark values come from Nexonix Clipboard (`src/styles.css`).
 
 The method is accepted but not yet checked in a VM. App CSS and icons are meant to use the same tokens but are not generated yet.
 
 ## Features
 
-- `gtk-4.0/gtk.css`: libadwaita named-colour overrides (dark only), light and dark.
-- `gtk-3.0/gtk.css`: the same for GTK3 (dark only).
+- `gtk-4.0/gtk-{dark,light}.css`: libadwaita named-colour overrides; `data/nexonix-theme-sync` links the one that matches the colour scheme
+- `gtk-3.0/gtk-{dark,light}.css`: the same for GTK3.
 - `gnome-shell/gnome-shell.css`: the stock Shell stylesheet with remapped colours.
 - `91_nexonix-theme.gschema.override`: Shell theme switch, GNOME Terminal size and colours.
 - How each file reaches the apps: [docs/adr/0001-recolouring-method.md](docs/adr/0001-recolouring-method.md).
